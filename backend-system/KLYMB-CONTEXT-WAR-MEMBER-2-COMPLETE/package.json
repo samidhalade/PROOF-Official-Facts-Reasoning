@@ -1,0 +1,18 @@
+{
+  "name": "klymb-context-war-member2-complete",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "reasoning-engine/backend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace klymb-reasoning-engine && npm run build --workspace klymb-member2-backend",
+    "test": "npm run build --workspace klymb-reasoning-engine && npm run test --workspace klymb-reasoning-engine && npm run test --workspace klymb-member2-backend",
+    "dev": "npm run build --workspace klymb-reasoning-engine && npm run dev --workspace klymb-member2-backend",
+    "start": "npm run build && npm run start --workspace klymb-member2-backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

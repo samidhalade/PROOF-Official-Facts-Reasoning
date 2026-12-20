@@ -1,0 +1,10 @@
+{
+  "backend/src/engine/index.ts": "3905a6f3d2a24b1fd685ef27b174cce7735b738f8996aa0d0d2e275b5a244a8d",
+  "backend/src/engine/reasoningPipeline.ts": "675c2d20509147b47284fc929d73fa55e19a07fdf9ca3c88a338ebae5d4b3b11",
+  "backend/src/engine/authorityResolver.ts": "dadb448b65ae4b202bc25f31b1e8bc75758eabbe99a5cdc84f1e934774c8b51d",
+  "backend/src/engine/evidenceOptimizer.ts": "6692c85547b1dd94fd27d5377ee25c6766618c21face03e8c7c8967676f44dbc",
+  "backend/src/engine/decisionEngine.ts": "afabb605c874aa9cc79f4b61cd2da6ddf031f47c1a9ec14939def59ed57ba4e1",
+  "backend/src/engine/groqClient.ts": "261b6bca0f96f88c579c0af3423c7039edd8db4be4e90640bca6a0533b6c3035",
+  "backend/src/engine/types.ts": "5fcab47667a41ec27645999a015ece5e8cf710bb946f337d78abc3d813b8cc18",
+  "backend/src/engine/factExtractor.ts": "7124a9b4556217980a77c5a8c7c3e88f9bfcff72ae75b2d49f9ad6cec9580bc2"
+}
