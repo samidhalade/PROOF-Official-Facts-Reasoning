@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import axios from "axios";
 import {
@@ -64,7 +63,7 @@ const demoDocuments: DocumentRecord[] = [
 function App() {
   const [caseId, setCaseId] = useState("CASE-001");
   const [question, setQuestion] = useState(
-    "Is Asha Sharma eligible for the Nexa Technologies placement drive?"
+    "Is Asha Sharma eligible for the Nexa Technologies placement drive?",
   );
   const [documents, setDocuments] = useState<DocumentRecord[]>(demoDocuments);
   const [newId, setNewId] = useState("");
@@ -78,15 +77,12 @@ function App() {
   const [showAll, setShowAll] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const evidenceSet = useMemo(
-    () => new Set(result?.evidence ?? []),
-    [result]
-  );
+  const evidenceSet = useMemo(() => new Set(result?.evidence ?? []), [result]);
 
   const loadDemo = () => {
     setCaseId("CASE-001");
     setQuestion(
-      "Is Asha Sharma eligible for the Nexa Technologies placement drive?"
+      "Is Asha Sharma eligible for the Nexa Technologies placement drive?",
     );
     setDocuments(demoDocuments);
     setEditingId(null);
@@ -136,8 +132,8 @@ function App() {
 
     setDocuments((current) =>
       current.map((doc) =>
-        doc.id === id ? { ...doc, text: editingText.trim() } : doc
-      )
+        doc.id === id ? { ...doc, text: editingText.trim() } : doc,
+      ),
     );
     setEditingId(null);
     setEditingText("");
@@ -218,8 +214,8 @@ function App() {
           documents,
         },
         {
-          timeout: 30000,
-        }
+          timeout: 120000,
+        },
       );
 
       setResult(validateResult(response.data));
@@ -230,18 +226,14 @@ function App() {
             err.response.data?.error ||
             err.response.data?.message ||
             "Please check the backend.";
-          setError(
-            `Backend error (${err.response.status}): ${serverError}`
-          );
+          setError(`Backend error (${err.response.status}): ${serverError}`);
         } else {
           setError(
-            `Could not connect to the backend at ${API_URL}. Make sure your backend server is running.`
+            `Could not connect to the backend at ${API_URL}. Make sure your backend server is running.`,
           );
         }
       } else {
-        setError(
-          err instanceof Error ? err.message : "Something went wrong."
-        );
+        setError(err instanceof Error ? err.message : "Something went wrong.");
       }
     } finally {
       setLoading(false);
@@ -261,9 +253,7 @@ function App() {
     if (!result) return;
 
     try {
-      await navigator.clipboard.writeText(
-        JSON.stringify(result, null, 2)
-      );
+      await navigator.clipboard.writeText(JSON.stringify(result, null, 2));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -341,7 +331,8 @@ function App() {
               </div>
               <h1>Context War</h1>
               <p className="page-subtitle">
-                Resolve conflicting records. Find the truth. Prove every decision.
+                Resolve conflicting records. Find the truth. Prove every
+                decision.
               </p>
             </div>
             <button className="secondary-button" onClick={loadDemo}>
@@ -355,7 +346,10 @@ function App() {
                 <span>CASE RECORDS</span>
                 <FileText size={17} />
               </div>
-              <div className="stat-number">{documents.length}<span> / 30</span></div>
+              <div className="stat-number">
+                {documents.length}
+                <span> / 30</span>
+              </div>
               <div className="stat-note">Documents available for analysis</div>
             </div>
             <div className="stat-card">
@@ -384,10 +378,14 @@ function App() {
                   <h2>Define your case</h2>
                   <p>Tell the agent what it needs to determine.</p>
                 </div>
-                <div className="panel-icon"><CircleHelp size={19} /></div>
+                <div className="panel-icon">
+                  <CircleHelp size={19} />
+                </div>
               </div>
 
-              <label className="field-label" htmlFor="case-id">CASE ID</label>
+              <label className="field-label" htmlFor="case-id">
+                CASE ID
+              </label>
               <input
                 id="case-id"
                 className="text-input"
@@ -423,9 +421,13 @@ function App() {
                   disabled={loading}
                 >
                   {loading ? (
-                    <><span className="spinner" /> Analysing case...</>
+                    <>
+                      <span className="spinner" /> Analysing case...
+                    </>
                   ) : (
-                    <>Run eligibility analysis <ArrowRight size={17} /></>
+                    <>
+                      Run eligibility analysis <ArrowRight size={17} />
+                    </>
                   )}
                 </button>
                 <button className="preview-button" onClick={previewResult}>
@@ -518,7 +520,9 @@ function App() {
                   className="show-more"
                   onClick={() => setShowAll((value) => !value)}
                 >
-                  {showAll ? "Show less" : `Show all ${documents.length} records`}
+                  {showAll
+                    ? "Show less"
+                    : `Show all ${documents.length} records`}
                   <ChevronDown
                     size={15}
                     className={showAll ? "rotate-chevron" : ""}
@@ -571,19 +575,31 @@ function App() {
               <div>
                 <div className="section-kicker">03 / AGENT OUTPUT</div>
                 <h2>Decision & evidence</h2>
-                <p>The final decision must be supported by no more than five records.</p>
+                <p>
+                  The final decision must be supported by no more than five
+                  records.
+                </p>
               </div>
-              <div className="output-label"><Activity size={14} /> OUTPUT</div>
+              <div className="output-label">
+                <Activity size={14} /> OUTPUT
+              </div>
             </div>
 
             {!result ? (
               <div className="result-empty">
-                <div className="empty-icon"><Scale size={27} /></div>
+                <div className="empty-icon">
+                  <Scale size={27} />
+                </div>
                 <h3>Your result will appear here</h3>
-                <p>Run the eligibility analysis to see the decision and its supporting evidence.</p>
+                <p>
+                  Run the eligibility analysis to see the decision and its
+                  supporting evidence.
+                </p>
                 <div className="empty-rule">
-                  <span>DECISION</span><i />
-                  <span>EVIDENCE</span><i />
+                  <span>DECISION</span>
+                  <i />
+                  <span>EVIDENCE</span>
+                  <i />
                   <span>VERIFICATION</span>
                 </div>
               </div>
@@ -610,7 +626,9 @@ function App() {
                           : "The available records do not establish a reliable final decision."}
                     </p>
                   </div>
-                  <span className="decision-pill">{result.decision.replace("_", " ")}</span>
+                  <span className="decision-pill">
+                    {result.decision.replace("_", " ")}
+                  </span>
                 </div>
 
                 <div className="evidence-output">
